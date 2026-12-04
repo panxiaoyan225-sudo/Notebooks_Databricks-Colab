@@ -1,23 +1,14 @@
-## Comparative Data Engineering: Colab, Pandas, and Spark
+# Comparative Data Engineering
 
-This repository compares three ways to implement a healthcare-data ETL and analytics workflow: **Google Colab with SQLite, Databricks with local Python/Pandas, and Databricks with Apache Spark**.
+*One ETL task. Three engines.*
 
-The purpose is to show how the same analytical task can be approached in different execution environments—and how the choice of engine should reflect data size, workload, and operational needs.
+> **The right engine is the one that fits the data, the workload, and the decision it supports.**
 
+The same workflow, built three ways: **Google Colab with SQLite, Databricks with Pandas, and Databricks with Apache Spark**. The point is not which tool wins. It is how the choice of engine should follow data size, workload, and operational needs.
 
+<img src="EngineSelection.png" alt="Comparison of data-processing engine choices" style="max-width:100%;height:auto;">
 
-
-## Use case: healthcare staffing data
-
-The workflow processes Payroll-Based Journal (PBJ) staffing hours and aligns them with healthcare facility records. It combines Python-based data preparation with relational operations to produce structured analytical outputs.
-
-The example data domains include:
-
-- **Facility information:** facility identifiers, ratings, bed counts, and locations.
-- **PBJ staffing hours:** staffing activity for RN, LPN, and CNA roles.
-- **Administrator details:** licensure and contact information used in the matching example.
-
-## Three implementation approaches
+## Side by side
 
 | Dimension | Google Colab | Databricks with Pandas | Databricks with Spark |
 |---|---|---|---|
@@ -26,68 +17,44 @@ The example data domains include:
 | Typical fit | Prototyping and smaller workloads | Local processing on moderate datasets | Larger workloads suited to distributed processing |
 | Main purpose | Interactive development | Lower-overhead tabular processing | Distributed data processing |
 
-<img src="EngineSelection.png" alt="Comparison of data-processing engine choices" style="max-width:100%;height:auto;">  
+<!-- Add one line per engine: rows processed and run time on the same data. -->
 
-The comparison is intended to guide engine selection, not to suggest that one tool is always superior. Actual capacity depends on data shape, memory, cluster configuration, and transformation complexity.
+Actual capacity depends on data shape, memory, cluster configuration, and transformation complexity.
 
-## Shared ETL and analytical steps
+## The task
 
-Across the implementations, the workflow demonstrates:
+The workflow processes Payroll-Based Journal (PBJ) staffing hours for RN, LPN, and CNA roles and aligns them with healthcare facility records. Two analyses come out of it:
 
-1. **Data retrieval:** programmatic access to source CSV files using Python requests and file-like streams.
-2. **Header and schema preparation:** dynamic column detection and regular-expression-based cleaning to handle inconsistent source headers.
-3. **Identifier standardization:** normalization such as zero-padding CMS identifiers.
-4. **Relational processing:** joining staffing, facility, and administrator information.
-5. **Analytical output:** aggregating staffing hours and producing facility-level or chain-level views.
+- **Chain-level staffing.** Which healthcare chains have the largest staffing volumes, and what share of the analysed data each one holds.
+- **Facility and administrator matching.** Facility identifiers and administrator information are matched to produce a targeted list of facilities for further analysis.
 
-The same business problem is implemented through different processing approaches so their trade-offs can be compared.
+These demonstrate data preparation and workflow design. They are not claims about a live healthcare service.
 
-## Analytical examples
+## What stays the same across the engines
 
-### 1. Chain-level staffing analysis
-
-Aggregates staffing hours to identify healthcare chains with the largest staffing volumes and compare their share of the analysed data.
-
-### 2. Facility and administrator matching
-
-Uses facility identifiers and administrator information to match records and produce a targeted list of facilities for further analysis.
-
-These are demonstrations of data preparation and analytical workflow design, not claims about a live operational healthcare service.
+1. **Retrieve** the source CSV files programmatically, with Python requests and file-like streams.
+2. **Prepare headers and schema.** Columns are detected dynamically and regular expressions clean inconsistent source headers.
+3. **Standardize identifiers**, for example zero-padding CMS identifiers.
+4. **Join** staffing, facility, and administrator information.
+5. **Aggregate** staffing hours into facility-level or chain-level views.
 
 ## Automation
 
-The repository includes Databricks and GitHub Actions workflow components for triggering and scheduling the notebook-based process. The notebooks and scripts are organized around the three execution approaches:
+Databricks and GitHub Actions workflow components trigger and schedule the notebook-based process. See the repository workflow files for the current configuration.
 
-- `colab_notebooks.ipynb`
-- `databricks_python.py`
-- `databricks_spark.ipynb`
-- `python.py`
+## Explore
 
-See the repository workflow files for the current automation configuration.
+- **Google Colab:** open `colab_notebooks.ipynb` for the single-notebook version with Python and in-memory SQLite.
+- **Databricks with Pandas:** import `databricks_python.py` into a Databricks workspace and run it on the driver.
+- **Databricks with Spark:** import `databricks_spark.ipynb` and run the PySpark version on a configured cluster.
 
-## How to explore
+Runtime and cluster requirements depend on your Databricks environment.
 
-### Google Colab
+## Part of a larger body of work
 
-Open the Colab notebook to review the single-notebook implementation using Python and in-memory SQLite.
-
-### Databricks with Pandas
-
-Import `databricks_python.py` into a Databricks workspace and run the Pandas-based workflow on the driver environment.
-
-### Databricks with Spark
-
-Import `databricks_spark.ipynb` and run the PySpark implementation in a configured Databricks cluster.
-
-The exact runtime and cluster requirements depend on the Databricks environment being used.
-
-## Position within the broader work
-
-This repository focuses on **choosing and implementing an appropriate data-processing approach**. It complements the wider data-engineering and intelligence work:
+This repository is about **choosing and implementing the right processing approach**. It sits beside:
 
 - [Data Pipelines](https://github.com/panxiaoyan225-sudo/Data-Pipelines): ingestion, validation, database integration, and automation.
 - [Data-Driven Foresight](https://github.com/panxiaoyan225-sudo/Data-Driven-Foresight): predictive analysis built on structured historical data.
 
-**The right processing architecture is the one that fits the data, the workload, and the decision that needs to be supported.**
-
-*Note: This repository was developed as a technical assessment demonstrating data engineering and analytical implementation across notebook and distributed-processing environments.*
+*Note: this repository was developed as a technical assessment demonstrating data engineering and analytical implementation across notebook and distributed-processing environments.*
